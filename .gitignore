@@ -8,7 +8,7 @@ mini_deepseek_mind/out/
 mini_deepseek_mind/minimind_muon_v1
 mini_deepseek_mind/minimind_v1
 
-
+minimind_data/
 
 # Python
 __pycache__/
@@ -30,6 +30,7 @@ ENV/
 
 # Project generated files
 project1/data/
+project1/artifacts/
 project1/output/
 project2/data/
 project2/mlruns/

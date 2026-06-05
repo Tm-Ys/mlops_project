@@ -1,14 +1,13 @@
-mini_deepseek_mind/__pycache__/
-mini_deepseek_mind/.venv/
-mini_deepseek_mind/.vscode/
-mini_deepseek_mind/checkpoints/
-mini_deepseek_mind/dataset/
-mini_deepseek_mind/images/
-mini_deepseek_mind/out/
-mini_deepseek_mind/minimind_muon_v1
-mini_deepseek_mind/minimind_v1
+minimind/dataset/
+minimind/out/
 
-minimind_data/
+
+
+
+
+
+
+
 
 # Python
 __pycache__/
@@ -36,6 +35,13 @@ project2/data/
 project2/mlruns/
 project2/output/
 project2/*.pth
+project3/data/
+project3/mlruns/
+project3/output/
+project3/*.pth
+project3/internlm2-1_8b-reward/
+project3/minimind/
+
 
 # MLflow
 mlruns/

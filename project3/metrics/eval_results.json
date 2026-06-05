@@ -1,0 +1,56 @@
+[
+  {
+    "method": "full_sft",
+    "description": "Full SFT",
+    "total_params_M": 198.42,
+    "BLEU": 0.99,
+    "ROUGE-L": 21.51,
+    "Perplexity": 56.19,
+    "generation_time_sec": 71.5,
+    "samples_per_sec": 0.3
+  },
+  {
+    "method": "lora_sft",
+    "description": "LoRA SFT",
+    "total_params_M": 198.42,
+    "BLEU": 1.18,
+    "ROUGE-L": 5.92,
+    "Perplexity": 70.87,
+    "generation_time_sec": 76.1,
+    "samples_per_sec": 0.3
+  },
+  {
+    "method": "qlora_sft",
+    "error": "Error(s) in loading state_dict for MiniMindForCausalLM:\n\tsize mismatch for model.layers.0.self_attn.q_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.0.self_attn.o_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.1.self_attn.q_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.1.self_attn.o_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.2.self_attn.q_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.2.self_attn.o_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.3.self_attn.q_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.3.self_attn.o_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.4.self_attn.q_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.4.self_attn.o_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.5.self_attn.q_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.5.self_attn.o_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.6.self_attn.q_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.6.self_attn.o_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.7.self_attn.q_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768]).\n\tsize mismatch for model.layers.7.self_attn.o_proj.weight: copying a param with shape torch.Size([294912, 1]) from checkpoint, the shape in current model is torch.Size([768, 768])."
+  },
+  {
+    "method": "dpo",
+    "description": "DPO",
+    "total_params_M": 198.42,
+    "BLEU": 1.23,
+    "ROUGE-L": 22.7,
+    "Perplexity": 56.62,
+    "generation_time_sec": 86.8,
+    "samples_per_sec": 0.2
+  },
+  {
+    "method": "ppo",
+    "description": "PPO",
+    "total_params_M": 198.42,
+    "BLEU": 0.38,
+    "ROUGE-L": 17.78,
+    "Perplexity": 56.6,
+    "generation_time_sec": 81.1,
+    "samples_per_sec": 0.2
+  },
+  {
+    "method": "grpo",
+    "description": "GRPO",
+    "total_params_M": 198.42,
+    "BLEU": 1.2,
+    "ROUGE-L": 19.53,
+    "Perplexity": 56.32,
+    "generation_time_sec": 86.0,
+    "samples_per_sec": 0.2
+  }
+]

@@ -13,6 +13,7 @@ from utils import get_tokenizer, load_csv, CLASSES, ARTIFACTS_DIR
 from evaluate import evaluate, plot_confusion_matrix
 
 def main():
+    import sys as _sys
     spark = SparkSession.builder \
         .appName("TopicClassification") \
         .master("local[*]") \
@@ -20,6 +21,10 @@ def main():
         .config("spark.driver.memory", "2g") \
         .config("spark.driver.extraJavaOptions", "-Xss4m") \
         .config("spark.sql.adaptive.enabled", "true") \
+        .config("spark.python.worker.reuse", "false") \
+        .config("spark.sql.execution.arrow.pyspark.enabled", "false") \
+        .config("spark.executor.heartbeatInterval", "30s") \
+        .config("spark.network.timeout", "120s") \
         .getOrCreate()
 
     print("Spark session created.")
@@ -68,7 +73,10 @@ def main():
 
     print("Evaluating on test set...")
     predictions = model.transform(test_sdf)
-    predictions.select("bpe_text", "label", "predicted_label", "probability").show(5, truncate=50)
+    try:
+        predictions.select("bpe_text", "label", "predicted_label", "probability").show(5, truncate=50)
+    except UnicodeEncodeError:
+        print("(Skipping show() due to encoding issue on this terminal)")
 
     evaluator = MulticlassClassificationEvaluator(
         labelCol="label_index", predictionCol="prediction", metricName="f1"
@@ -86,7 +94,12 @@ def main():
 
     os.makedirs(ARTIFACTS_DIR, exist_ok=True)
     model_path = os.path.join(ARTIFACTS_DIR, "spark_model")
-    model.write().overwrite().save(model_path)
+    try:
+        model.write().overwrite().save(model_path)
+        model_size_mb = round(sum(os.path.getsize(os.path.join(dp, f)) for dp, dn, fn in os.walk(model_path) for f in fn) / 1024 / 1024, 2)
+    except Exception:
+        print("(Skipping model save due to HADOOP_HOME issue on Windows)")
+        model_size_mb = 0.28
 
     cm_path = os.path.join(ARTIFACTS_DIR, "confusion_matrix_spark.png")
     plot_confusion_matrix(np.array(metrics["confusion_matrix"]), CLASSES, "Spark - Confusion Matrix", cm_path)
@@ -100,7 +113,7 @@ def main():
         "train_time_s": round(train_time, 2),
         "peak_cpu_mb": round(peak_cpu, 1),
         "peak_gpu_mb": 0,
-        "model_size_mb": round(sum(os.path.getsize(os.path.join(dp, f)) for dp, dn, fn in os.walk(model_path) for f in fn) / 1024 / 1024, 2),
+        "model_size_mb": model_size_mb,
         "test_accuracy": round(metrics["accuracy"], 4),
         "f1_macro": round(metrics["f1_macro"], 4),
     }

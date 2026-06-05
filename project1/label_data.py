@@ -7,7 +7,7 @@ from collections import defaultdict
 
 random.seed(42)
 
-SRC_PATH = os.path.join(os.path.dirname(__file__), "../minimind_data/sft_t2t_mini.jsonl")
+SRC_PATH = os.path.join(os.path.dirname(__file__), "../minimind_data/dataset/sft_t2t_mini.jsonl")
 DST_DIR = os.path.join(os.path.dirname(__file__), "data")
 
 CLASS_KEYWORDS = {
